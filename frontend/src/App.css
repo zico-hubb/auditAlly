@@ -1,0 +1,200 @@
+/* --- IoT uAgent Panel Styles --- */
+
+/* Stack the Upload and IoT panels on the left */
+.panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.iot-panel-container {
+  border-top: 3px solid #6366f1; /* Indigo color to distinguish from Evidence Blue */
+  background: linear-gradient(180deg, #ffffff 0%, #f9faff 100%);
+}
+
+.iot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.iot-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 12px 8px;
+  border-radius: 6px;
+  text-align: center;
+  transition: transform 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.iot-card:hover {
+  transform: translateY(-2px);
+  border-color: #6366f1;
+}
+
+.iot-icon {
+  margin-bottom: 8px;
+  width: 20px;
+  height: 20px;
+}
+
+.iot-icon.temp { color: #3b82f6; }
+.iot-icon.voc { color: #f59e0b; }
+.iot-icon.rfid { color: #10b981; }
+
+.iot-val {
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.iot-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* IoT Footer & Action Button */
+.iot-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #eef2ff;
+}
+
+.status-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4f46e5;
+  background: #eef2ff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.iot-audit-btn {
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.iot-audit-btn:hover:not(:disabled) {
+  background-color: #4f46e5;
+}
+
+.iot-audit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* AI Analysis Bubble */
+.iot-ai-bubble {
+  margin-top: 15px;
+  padding: 12px;
+  background: #f5f3ff;
+  border-left: 4px solid #6366f1;
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4338ca;
+  display: flex;
+  gap: 10px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Update standard explorer btn for the banner to handle the new PDF download */
+.report-banner .explorer-btn {
+  background: white;
+  margin-top: 0;
+}
+/* --- Live Pulsing Heartbeat --- */
+.iot-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #10b981;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.heartbeat-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+  animation: beacon 1.5s infinite ease-in-out;
+}
+
+@keyframes beacon {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Data Flickering Effect --- */
+.flicker-data {
+  animation: data-flicker 0.2s ease-in-out;
+}
+
+@keyframes data-flicker {
+  0% { opacity: 0.5; color: #6366f1; }
+  100% { opacity: 1; color: var(--text-dark); }
+}
+
+/* --- Navigation Tabs --- */
+.nav-tabs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nav-btn {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 3px solid transparent;
+  transition: 0.3s;
+}
+
+.nav-btn.active {
+  color: var(--primary-blue);
+  border-bottom-color: var(--primary-blue);
+}
+
+/* Full-Page IoT Layout */
+.iot-command-center {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 24px;
+}
